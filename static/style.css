@@ -3,11 +3,9 @@
     --ink: #29232e;
     --muted: #918995;
     --line: #eee9ef;
-    --page: #ffffff;
-    --outside: #19161b;
     --purple: #80558f;
     --purple-light: #f3edf5;
-    --pink: #d99acb;
+    --pink: #d9b5df;
     --red: #bd637e;
 }
 
@@ -23,46 +21,52 @@ body {
 }
 
 body {
-    background: var(--outside);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1c191e;
     color: var(--ink);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
 }
 
 .phone {
-    width: 100%;
-    max-width: 430px;
-    height: 100vh;
-    height: 100dvh;
-    margin: 0 auto;
     position: relative;
     display: flex;
     flex-direction: column;
+    width: 430px;
+    max-width: 100%;
+    height: min(900px, calc(100dvh - 40px));
+    min-height: 500px;
     overflow: hidden;
-    background: var(--page);
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 12px 50px #0002;
 }
 
 main {
-    width: 100%;
-    min-height: 0;
     flex: 1;
-    padding: 22px 22px 90px;
+    min-height: 0;
+    width: 100%;
+    padding: 25px 22px 90px;
     overflow-x: hidden;
     overflow-y: auto;
-    overscroll-behavior-y: contain;
     scrollbar-width: none;
+    overscroll-behavior-y: contain;
 }
 
 main::-webkit-scrollbar {
     display: none;
 }
 
-/* Верхняя часть */
+/* Заголовок */
 
 .page-title {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     min-height: 48px;
     margin-bottom: 27px;
 }
@@ -70,7 +74,7 @@ main::-webkit-scrollbar {
 .overline {
     margin: 0 0 6px;
     color: #a397a8;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.1px;
 }
@@ -78,16 +82,9 @@ main::-webkit-scrollbar {
 h1 {
     margin: 0;
     color: #302638;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -1.5px;
-}
-
-h2 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -.3px;
 }
 
 .add-button {
@@ -100,29 +97,30 @@ h2 {
     background: transparent;
     border: 0;
     text-decoration: none;
-    font-size: 30px;
-    font-weight: 400;
+    font-size: 31px;
     line-height: 1;
 }
 
-.add-button:active {
-    opacity: .5;
-}
-
-/* Заголовок самокатов */
+/* Заголовок карусели */
 
 .carousel-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 34px;
-    margin-bottom: 10px;
+    min-height: 36px;
+    margin-bottom: 12px;
+}
+
+.carousel-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .carousel-heading h2 span {
     margin-left: 5px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
 }
 
@@ -132,29 +130,28 @@ h2 {
 }
 
 .arrows button {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--line);
     border-radius: 50%;
-    background: white;
+    background: #fff;
     color: var(--purple);
-    font-size: 15px;
+    font-size: 16px;
     cursor: pointer;
 }
 
-.arrows button:active {
-    background: var(--purple-light);
-}
-
-/* Самокаты */
+/* Карусель самокатов */
 
 .scooter-rail {
     display: flex;
-    gap: 18px;
     width: 100%;
-    margin-right: -22px;
-    padding-right: 22px;
-    padding-bottom: 5px;
+    max-width: 100%;
+    gap: 0;
+    margin: 0;
+    padding: 0;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -170,12 +167,17 @@ h2 {
 .scooter-card {
     flex: 0 0 100%;
     width: 100%;
-    min-width: 0;
+    min-width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     scroll-snap-align: start;
+    scroll-snap-stop: always;
 }
 
+/* Информация о самокате */
+
 .card-top {
-    min-height: 43px;
+    min-height: 45px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -184,20 +186,20 @@ h2 {
 
 .scooter-code {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: .8px;
 }
 
 .scooter-card h3 {
     margin: 5px 0 0;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
 }
 
 .pill {
-    padding: 6px 9px;
-    border-radius: 4px;
-    font-size: 10px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -217,24 +219,26 @@ h2 {
     background: #f8eff0;
 }
 
+/* Изображение */
+
 .scooter-picture {
-    width: calc(100% + 24px);
-    height: clamp(190px, 30vh, 250px);
+    width: 100%;
+    height: clamp(190px, 31vh, 270px);
     min-height: 190px;
-    max-height: 250px;
-    margin: 0 -12px;
+    max-height: 270px;
+    margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: transparent;
 }
 
 .scooter-picture img {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: contain;
+    object-position: center;
 }
 
 .notes {
@@ -243,6 +247,8 @@ h2 {
     font-size: 11px;
     line-height: 1.5;
 }
+
+/* Аренда */
 
 .rental-info {
     display: grid;
@@ -272,7 +278,7 @@ h2 {
     text-decoration: none;
 }
 
-/* Кнопки */
+/* Основная кнопка */
 
 .card-buttons,
 .card-buttons form {
@@ -281,14 +287,14 @@ h2 {
 
 .main-button {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     display: block;
-    padding: 13px 16px;
+    padding: 14px 16px;
     border: 0;
     border-radius: 6px;
-    background: #d9b5df;
+    background: var(--pink);
     color: #38283d;
-    font: 600 13px Arial, sans-serif;
+    font: 600 14px Arial, sans-serif;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -299,7 +305,7 @@ h2 {
 }
 
 .main-button.secondary {
-    background: #f1eaf3;
+    background: var(--purple-light);
     color: var(--purple);
 }
 
@@ -309,14 +315,16 @@ h2 {
     cursor: not-allowed;
 }
 
+/* Дополнительные действия */
+
 .small-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 7px;
-    min-height: 36px;
+    gap: 8px;
+    min-height: 42px;
     margin-top: 12px;
-    padding-top: 11px;
+    padding-top: 12px;
     border-top: 1px solid var(--line);
 }
 
@@ -330,7 +338,7 @@ h2 {
     border: 0;
     background: none;
     color: #817986;
-    font: 600 10px Arial, sans-serif;
+    font: 600 11px Arial, sans-serif;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -346,15 +354,15 @@ h2 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
-    margin-top: 23px;
-    padding: 14px 0;
+    margin-top: 24px;
+    padding: 15px 0;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 }
 
 .summary div {
     min-width: 0;
-    padding-left: 12px;
+    padding-left: 13px;
     border-right: 1px solid var(--line);
 }
 
@@ -369,16 +377,15 @@ h2 {
 .summary strong {
     display: block;
     color: #302638;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
-    letter-spacing: -.8px;
 }
 
 .summary span {
     display: block;
     margin-top: 5px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.3;
 }
 
@@ -407,32 +414,32 @@ h2 {
     margin: auto;
 }
 
-/* Нижняя навигация */
+/* Нижняя панель */
 
 .navigation {
     position: absolute;
+    z-index: 8;
     bottom: 0;
     left: 0;
-    z-index: 8;
     width: 100%;
-    min-height: 66px;
+    min-height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 7px 18px env(safe-area-inset-bottom);
+    padding: 8px 18px;
     border-top: 1px solid var(--line);
     background: #fff;
 }
 
 .navigation a {
     flex: 1;
-    height: 44px;
+    height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 6px;
     color: #958a99;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
@@ -470,7 +477,7 @@ h2 {
     padding: 16px;
     border: 1px solid var(--line);
     border-radius: 5px;
-    background: white;
+    background: #fff;
 }
 
 .form-card label {
@@ -524,7 +531,7 @@ h2 {
     width: 100%;
     padding: 14px 0;
     border-bottom: 1px solid var(--line);
-    background: white;
+    background: #fff;
 }
 
 .history-top {
@@ -576,7 +583,7 @@ h2 {
     min-height: 42px;
     border: 1px solid #efd9e8;
     border-radius: 5px;
-    background: white;
+    background: #fff;
     color: var(--red);
     font: 600 11px Arial, sans-serif;
     cursor: pointer;
@@ -621,10 +628,11 @@ textarea {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Адаптация для телефона */
+/* Телефоны */
 
 @media (max-width: 600px) {
     body {
+        display: block;
         background: #fff;
     }
 
@@ -633,57 +641,45 @@ textarea {
         max-width: none;
         height: 100vh;
         height: 100dvh;
+        min-height: 0;
         border-radius: 0;
+        box-shadow: none;
     }
 
     main {
-        padding: calc(18px + env(safe-area-inset-top)) 20px 85px;
+        padding-top: calc(20px + env(safe-area-inset-top));
+        padding-right: 20px;
+        padding-left: 20px;
+        padding-bottom: calc(85px + env(safe-area-inset-bottom));
     }
 
     .page-title {
-        margin-bottom: 23px;
-    }
-
-    h1 {
-        font-size: 29px;
-    }
-
-    .carousel-heading {
-        margin-bottom: 9px;
-    }
-
-    .arrows button {
-        width: 30px;
-        height: 30px;
+        margin-bottom: 25px;
     }
 
     .scooter-picture {
-        height: clamp(175px, 27vh, 225px);
+        height: clamp(175px, 29vh, 240px);
         min-height: 175px;
-        max-height: 225px;
-    }
-
-    .summary {
-        margin-top: 20px;
+        max-height: 240px;
     }
 
     .navigation {
-        min-height: calc(65px + env(safe-area-inset-bottom));
-        padding-bottom: calc(7px + env(safe-area-inset-bottom));
+        min-height: calc(68px + env(safe-area-inset-bottom));
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
     }
 }
 
-/* Очень маленькие экраны */
+/* Небольшие экраны */
 
 @media (max-width: 360px) {
     main {
-        padding-left: 16px;
         padding-right: 16px;
+        padding-left: 16px;
     }
 
-    .scooter-rail {
-        margin-right: -16px;
-        padding-right: 16px;
+    .scooter-picture {
+        height: 180px;
+        min-height: 180px;
     }
 
     .small-actions {
@@ -698,9 +694,21 @@ textarea {
     .summary span {
         font-size: 9px;
     }
+}
 
+/* Низкие экраны */
+
+@media (max-height: 700px) and (max-width: 600px) {
     .scooter-picture {
-        height: 180px;
-        min-height: 180px;
+        height: 175px;
+        min-height: 175px;
+    }
+
+    .page-title {
+        margin-bottom: 17px;
+    }
+
+    .summary {
+        margin-top: 17px;
     }
 }
