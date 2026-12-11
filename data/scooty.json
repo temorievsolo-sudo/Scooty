@@ -1,0 +1,31 @@
+{
+  "scooters": [
+    {
+      "id": 1,
+      "code": "1",
+      "model": "2",
+      "condition": "Исправен",
+      "notes": "",
+      "created_at": "11.12.2026 18:37"
+    },
+    {
+      "id": 2,
+      "code": "e",
+      "model": "12",
+      "condition": "Исправен",
+      "notes": "2",
+      "created_at": "11.12.2026 18:37"
+    }
+  ],
+  "rentals": [
+    {
+      "id": 1,
+      "scooter_id": 1,
+      "started_at": "11.12.2026 18:37",
+      "ended_at": "11.12.2026 18:37",
+      "status": "Завершена"
+    }
+  ],
+  "next_scooter_id": 3,
+  "next_rental_id": 2
+}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} — Scooty{% endblock %}
+
+{% block content %}
+
+<a class="back" href="{{ url_for('index') }}">
+  ← Назад
+</a>
+
+<div class="form-title">
+  <p class="overline">УЧЁТ ПАРКА</p>
+  <h1>{{ page_title }}</h1>
+</div>
+
+<form class="form-card" method="post">
+
+  <label>
+    Инвентарный номер
+
+    <input
+      name="code"
+      maxlength="30"
+      required
+      placeholder="Например, SC-001"
+      value="{{ scooter.code if scooter else '' }}"
+    >
+  </label>
+
+  <label>
+    Модель самоката
+
+    <input
+      name="model"
+      maxlength="100"
+      required
+      placeholder="Название модели"
+      value="{{ scooter.model if scooter else '' }}"
+    >
+  </label>
+
+  <label>
+    Состояние
+
+    <select name="condition">
+
+      <option
+        value="Исправен"
+        {% if not scooter or scooter.condition == "Исправен" %}selected{% endif %}
+      >
+        Исправен
+      </option>
+
+      <option
+        value="Неисправен"
+        {% if scooter and scooter.condition == "Неисправен" %}selected{% endif %}
+      >
+        Неисправен
+      </option>
+
+    </select>
+  </label>
+
+  <label>
+    Примечание
+
+    <textarea
+      name="notes"
+      rows="3"
+      maxlength="400"
+      placeholder="Например, требуется осмотр"
+    >{{ scooter.notes if scooter else '' }}</textarea>
+  </label>
+
+  <button class="main-button" type="submit">
+    {{ "Сохранить" if scooter else "Добавить самокат" }}
+  </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{
+  "scooters": [
+    {
+      "id": 1,
+      "code": "SC-001",
+      "model": "Городской электросамокат",
+      "condition": "Исправен",
+      "notes": "Демонстрационная запись",
+      "created_at": "11.12.2026 12:00"
+    },
+    {
+      "id": 2,
+      "code": "SC-002",
+      "model": "Электросамокат City",
+      "condition": "Неисправен",
+      "notes": "Нужна проверка",
+      "created_at": "11.12.2026 12:00"
+    }
+  ],
+  "rentals": [],
+  "next_scooter_id": 3,
+  "next_rental_id": 1
+}

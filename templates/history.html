@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Scooty — История{% endblock %}
+
+{% block content %}
+
+<div class="form-title history-title">
+
+  <p class="overline">ЖУРНАЛ</p>
+
+  <h1>История аренды</h1>
+
+  <p>Начатые и завершённые аренды.</p>
+
+</div>
+
+{% if rentals %}
+
+<div class="history-list">
+
+  {% for rental in rentals %}
+
+  <article class="history-card">
+
+    <div class="history-top">
+
+      <div>
+        <span class="scooter-code">{{ rental.code }}</span>
+        <h3>{{ rental.model }}</h3>
+      </div>
+
+      {% if rental.status == "В процессе" %}
+
+        <span class="pill rented">В процессе</span>
+
+      {% elif rental.status == "Завершена" %}
+
+        <span class="pill available">Завершена</span>
+
+      {% else %}
+
+        <span class="pill broken">Отменена</span>
+
+      {% endif %}
+
+    </div>
+
+    <div class="dates">
+
+      <div>
+        <span>Начало</span>
+        <strong>{{ rental.started_at }}</strong>
+      </div>
+
+      <div>
+        <span>Окончание</span>
+        <strong>{{ rental.ended_at or "—" }}</strong>
+      </div>
+
+    </div>
+
+    {% if rental.status == "В процессе" %}
+
+    <div class="history-actions">
+
+      <form
+        method="post"
+        action="{{ url_for('rental_finish', rental_id=rental.id) }}"
+        data-confirm="Завершить аренду?"
+      >
+
+        <button class="main-button" type="submit">
+          Завершить
+        </button>
+
+      </form>
+
+      <form
+        method="post"
+        action="{{ url_for('rental_cancel', rental_id=rental.id) }}"
+        data-confirm="Отменить аренду?"
+      >
+
+        <button class="cancel-button" type="submit">
+          Отменить
+        </button>
+
+      </form>
+
+    </div>
+
+    {% endif %}
+
+  </article>
+
+  {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty">
+
+  <div class="empty-mark">◷</div>
+
+  <h3>История пока пустая</h3>
+
+  <p>Здесь будут отображаться аренды самокатов.</p>
+
+  <a class="main-button" href="{{ url_for('index') }}">
+    К самокатам
+  </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
