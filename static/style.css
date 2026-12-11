@@ -1,22 +1,29 @@
 
 :root {
-    --ink: #202520;
-    --muted: #858d85;
-    --line: #e8ebe6;
-    --lime: #c9ed58;
+    --ink: #29232e;
+    --muted: #918995;
+    --line: #eee9ef;
     --page: #ffffff;
-    --outside: #171b18;
-    --green: #477d42;
-    --red: #bd5147;
-    --blue: #497da7;
+    --outside: #19161b;
+    --purple: #80558f;
+    --purple-light: #f3edf5;
+    --pink: #d99acb;
+    --red: #bd637e;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
+    height: 100%;
     margin: 0;
+    overflow: hidden;
+}
+
+body {
     background: var(--outside);
     color: var(--ink);
     font-family: Arial, Helvetica, sans-serif;
@@ -26,95 +33,328 @@ body {
 .phone {
     width: 100%;
     max-width: 430px;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
     margin: 0 auto;
     background: var(--page);
-    padding-bottom: 85px;
     position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 main {
-    padding: 16px 21px 28px;
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    padding: 27px 22px 100px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
 }
+
+main::-webkit-scrollbar {
+    display: none;
+}
+
+/* Верхняя часть */
 
 .page-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 48px;
+    margin-bottom: 43px;
+    min-height: 45px;
 }
 
 .overline {
+    margin: 0 0 7px;
+    color: #a397a8;
     font-size: 9px;
-    letter-spacing: 1px;
-    font-weight: 700;
-    color: #929a91;
-    margin: 0 0 8px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
 }
 
 h1 {
-    font-size: 30px;
-    line-height: 1.1;
-    letter-spacing: -1.5px;
     margin: 0;
+    color: #302638;
+    font-size: 30px;
     font-weight: 700;
+    letter-spacing: -1.5px;
 }
 
 h2 {
-    font-size: 16px;
-    letter-spacing: -.3px;
     margin: 0;
+    font-size: 16px;
     font-weight: 700;
+    letter-spacing: -.3px;
 }
 
 .add-button {
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    color: var(--ink);
+    color: var(--purple);
     background: transparent;
+    border: 0;
     text-decoration: none;
-    font-size: 29px;
+    font-size: 30px;
     font-weight: 400;
     line-height: 1;
-    border: 0;
-    padding: 0;
-    border-radius: 50%;
-    transition: background .2s;
 }
 
 .add-button:active {
-    background: #f0f2ed;
+    opacity: .5;
 }
+
+/* Заголовок самокатов */
 
 .carousel-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 13px;
+    justify-content: space-between;
+    min-height: 34px;
+    margin-bottom: 12px;
 }
 
 .carousel-heading h2 span {
-    font-size: 11px;
-    color: #929a91;
     margin-left: 5px;
+    color: var(--muted);
+    font-size: 11px;
     font-weight: 400;
 }
 
-.summary {
+.arrows {
+    display: flex;
+    gap: 7px;
+}
+
+.arrows button {
+    width: 33px;
+    height: 33px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+    color: var(--purple);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.arrows button:active {
+    background: var(--purple-light);
+}
+
+/* Самокаты */
+
+.scooter-rail {
+    display: flex;
+    gap: 22px;
+    width: 100%;
+    margin-right: -22px;
+    padding-right: 22px;
+    padding-bottom: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+
+.scooter-rail::-webkit-scrollbar {
+    display: none;
+}
+
+.scooter-card {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.card-top {
+    min-height: 45px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.scooter-code {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+
+.scooter-card h3 {
+    margin: 6px 0 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.pill {
+    padding: 6px 9px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.available {
+    color: #76558a;
+    background: #f3edf5;
+}
+
+.rented {
+    color: #a85e92;
+    background: #f8edf5;
+}
+
+.broken {
+    color: #b65f78;
+    background: #f8eff0;
+}
+
+.scooter-picture {
+    width: calc(100% + 24px);
+    height: 320px;
+    min-height: 320px;
+    max-height: 320px;
+    margin: 0 -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: transparent;
+}
+
+.scooter-picture img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.notes {
+    margin: 0 0 14px;
+    color: #817986;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.rental-info {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 11px 0;
+    margin-bottom: 12px;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    margin-bottom: 22px;
+}
+
+.rental-info span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.rental-info strong {
+    font-size: 11px;
+}
+
+.rental-info a {
+    grid-column: 1 / -1;
+    margin-top: 3px;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Кнопки */
+
+.card-buttons,
+.card-buttons form {
+    width: 100%;
+}
+
+.main-button {
+    width: 100%;
+    min-height: 44px;
+    display: block;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 5px;
+    background: #d9b5df;
+    color: #38283d;
+    font: 600 12px Arial, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.main-button:active {
+    opacity: .75;
+}
+
+.main-button.secondary {
+    background: #f1eaf3;
+    color: var(--purple);
+}
+
+.main-button.inactive {
+    background: #f1eff1;
+    color: #99929b;
+    cursor: not-allowed;
+}
+
+.small-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    min-height: 36px;
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.small-actions form {
+    width: auto;
+}
+
+.small-actions a,
+.small-actions button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #817986;
+    font: 600 10px Arial, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.small-actions .delete-link {
+    color: var(--red);
+}
+
+/* Статистика */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 23px;
     padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
 .summary div {
-    text-align: left;
+    min-width: 0;
     padding-left: 12px;
     border-right: 1px solid var(--line);
 }
@@ -129,222 +369,38 @@ h2 {
 
 .summary strong {
     display: block;
-    font-size: 23px;
-    letter-spacing: -1px;
-    font-weight: 700;
+    color: #302638;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.8px;
 }
 
 .summary span {
     display: block;
-    color: var(--muted);
-    font-size: 10px;
     margin-top: 5px;
-}
-
-.arrows {
-    display: flex;
-    gap: 7px;
-}
-
-.arrows button {
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: #fff;
-    font-size: 16px;
-    color: var(--ink);
-    cursor: pointer;
-}
-
-.scooter-rail {
-    display: flex;
-    gap: 22px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-right: -21px;
-    padding-right: 21px;
-    padding-bottom: 8px;
-}
-
-.scooter-rail::-webkit-scrollbar {
-    display: none;
-}
-
-.scooter-card {
-    flex: 0 0 100%;
-    min-width: 0;
-    scroll-snap-align: start;
-    padding: 0;
-    background: transparent;
-    border: 0;
-}
-
-.card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 5px;
-}
-
-.scooter-code {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #929a91;
-}
-
-.scooter-card h3 {
-    font-size: 17px;
-    margin: 7px 0 0;
-    font-weight: 700;
-}
-
-.pill {
-    font-size: 10px;
-    font-weight: 600;
-    border-radius: 20px;
-    padding: 7px 10px;
-    white-space: nowrap;
-}
-
-.available {
-    background: #edf5e8;
-    color: #477d42;
-}
-
-.rented {
-    background: #edf3f7;
-    color: #497da7;
-}
-
-.broken {
-    background: #f9eeec;
-    color: #bd5147;
-}
-
-.scooter-picture {
-    height: 320px;
-    width: calc(100% + 24px);
-    margin: 0 -12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: transparent;
-}
-
-.scooter-picture img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.notes {
-    font-size: 11px;
-    color: #777f77;
-    margin: 0 0 14px;
-    line-height: 1.5;
-}
-
-.rental-info {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 5px 8px;
-    padding: 12px;
-    background: #f5f7f3;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
-
-.rental-info span {
-    font-size: 10px;
     color: var(--muted);
+    font-size: 10px;
+    line-height: 1.3;
 }
 
-.rental-info strong {
-    font-size: 11px;
-}
-
-.rental-info a {
-    grid-column: 1 / -1;
-    color: #547a27;
-    font-size: 11px;
-    text-decoration: none;
-    font-weight: 600;
-    margin-top: 3px;
-}
-
-.main-button {
-    width: 100%;
-    border: 0;
-    border-radius: 8px;
-    padding: 14px 16px;
-    background: var(--lime);
-    color: #29311c;
-    font: 700 12px Arial, sans-serif;
-    text-align: center;
-    text-decoration: none;
-    display: block;
-    cursor: pointer;
-}
-
-.main-button.secondary {
-    background: #edf2e8;
-    color: #50632a;
-}
-
-.main-button.inactive {
-    background: #eef0ed;
-    color: #929a91;
-    cursor: not-allowed;
-}
-
-.small-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 7px;
-    margin-top: 15px;
-    padding-top: 13px;
-    border-top: 1px solid var(--line);
-}
-
-.small-actions a,
-.small-actions button {
-    border: 0;
-    background: none;
-    padding: 0;
-    color: #777f77;
-    text-decoration: none;
-    font: 600 10px Arial, sans-serif;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.small-actions .delete-link {
-    color: #bd5147;
-}
+/* Пустой список */
 
 .empty {
+    padding: 35px 10px;
+    margin-top: 12px;
     text-align: center;
-    padding: 40px 18px;
-    margin-top: 15px;
     border-top: 1px solid var(--line);
 }
 
 .empty h3 {
-    font-size: 16px;
     margin: 0 0 8px;
+    font-size: 16px;
 }
 
 .empty p {
-    font-size: 11px;
-    color: var(--muted);
     margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .empty .main-button {
@@ -352,50 +408,50 @@ h2 {
     margin: auto;
 }
 
+/* Нижняя навигация */
+
 .navigation {
-    position: fixed;
+    position: absolute;
     bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    height: 70px;
-    background: #fff;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+    left: 0;
     z-index: 8;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
     padding: 0 18px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: #fff;
 }
 
 .navigation a {
     flex: 1;
     height: 42px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    text-decoration: none;
-    color: #858d85;
+    justify-content: center;
+    border-radius: 5px;
+    color: #958a99;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: .1px;
-    border-radius: 9px;
-    transition: background .2s, color .2s;
+    text-decoration: none;
 }
 
 .navigation a.selected {
-    color: #27301d;
-    background: #eff5e4;
+    color: var(--purple);
+    background: var(--purple-light);
 }
+
+/* Формы */
 
 .back {
     display: inline-block;
-    text-decoration: none;
-    color: #777f77;
+    margin-bottom: 21px;
+    color: #817986;
     font-size: 11px;
     font-weight: 600;
-    margin-bottom: 21px;
+    text-decoration: none;
 }
 
 .form-title {
@@ -403,45 +459,47 @@ h2 {
 }
 
 .form-title > p:last-child {
-    font-size: 11px;
-    color: var(--muted);
     margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .form-card {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 16px;
+    width: 100%;
     display: grid;
     gap: 16px;
-    background: #fff;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: white;
 }
 
 .form-card label {
     display: grid;
     gap: 7px;
+    color: #74677b;
     font-size: 11px;
     font-weight: 600;
-    color: #606b60;
 }
 
 .form-card input,
 .form-card select,
 .form-card textarea {
     width: 100%;
-    border: 1px solid #e3e8e4;
-    border-radius: 7px;
+    min-width: 0;
     padding: 12px;
-    background: #fafbf9;
+    border: 1px solid #e8dfea;
+    border-radius: 4px;
+    outline: none;
+    background: #fff;
     color: var(--ink);
     font: 12px Arial, sans-serif;
-    outline: none;
 }
 
 .form-card input:focus,
 .form-card select:focus,
 .form-card textarea:focus {
-    border-color: #b4d65a;
+    border-color: #bd91d0;
 }
 
 .form-card textarea {
@@ -452,20 +510,22 @@ h2 {
     margin-top: 3px;
 }
 
+/* История */
+
 .history-title {
     margin-bottom: 19px;
 }
 
 .history-list {
     display: grid;
-    gap: 11px;
+    gap: 12px;
 }
 
 .history-card {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px;
-    background: #fff;
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    background: white;
 }
 
 .history-top {
@@ -476,9 +536,9 @@ h2 {
 }
 
 .history-card h3 {
-    font-size: 14px;
     margin: 4px 0 0;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .dates {
@@ -492,9 +552,9 @@ h2 {
 
 .dates span {
     display: block;
-    color: #929a91;
-    font-size: 9px;
     margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 9px;
 }
 
 .dates strong {
@@ -514,13 +574,16 @@ h2 {
 
 .cancel-button {
     width: 100%;
-    border: 1px solid #f0d9d6;
-    background: #fff;
-    color: #bd5147;
-    border-radius: 8px;
+    min-height: 42px;
+    border: 1px solid #efd9e8;
+    border-radius: 5px;
+    background: white;
+    color: var(--red);
     font: 600 11px Arial, sans-serif;
     cursor: pointer;
 }
+
+/* Уведомления */
 
 .messages {
     display: grid;
@@ -529,50 +592,81 @@ h2 {
 }
 
 .message {
-    border-radius: 7px;
     padding: 10px 12px;
+    border-radius: 4px;
     font-size: 10px;
     font-weight: 600;
 }
 
 .message.success {
-    background: #edf5e8;
-    color: #557a2d;
+    background: #f3edf5;
+    color: var(--purple);
 }
 
 .message.error {
-    background: #f9eeec;
-    color: #b65349;
+    background: #f8eff0;
+    color: var(--red);
 }
 
 .message.hide {
     opacity: 0;
     transition: opacity .4s;
+    pointer-events: none;
 }
 
-@media (min-width: 700px) {
-    body {
-        padding: 22px 0;
-    }
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
 
-    .phone {
-        min-height: calc(100vh - 44px);
-        border-radius: 14px;
-        overflow: hidden;
-    }
+/* Маленькие экраны */
 
-    .navigation {
-        position: absolute;
-        bottom: 0;
-        border-radius: 0 0 14px 14px;
+@media (max-width: 360px) {
+    main {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 
     .scooter-rail {
-        margin-right: 0;
-        padding-right: 0;
+        margin-right: -16px;
+        padding-right: 16px;
     }
 
-    .scooter-card {
-        flex-basis: 100%;
+    .small-actions {
+        gap: 5px;
     }
+
+    .small-actions a,
+    .small-actions button {
+        font-size: 9px;
+    }
+
+    .summary span {
+        font-size: 9px;
+    }
+}
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phone {
+    height: 95vh;
+    height: 95dvh;
+    max-height: 2070px;
+    min-height: 200px;
+    border-radius: 12px;
+}
+
+main {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.navigation {
+    bottom: 0;
 }

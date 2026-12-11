@@ -11,9 +11,7 @@
     <h1>Skooty</h1>
   </div>
 
-  <a class="add-button" href="{{ url_for('scooter_new') }}" aria-label="Добавить самокат">
-    +
-  </a>
+  <a class="add-button" href="{{ url_for('scooter_new') }}" aria-label="Добавить самокат">+</a>
 </section>
 
 <div class="carousel-heading">
@@ -27,27 +25,9 @@
   {% endif %}
 </div>
 
-<section class="summary">
-  <div>
-    <strong>{{ available }}</strong>
-    <span>Свободны</span>
-  </div>
-
-  <div>
-    <strong>{{ rented }}</strong>
-    <span>В аренде</span>
-  </div>
-
-  <div>
-    <strong>{{ broken }}</strong>
-    <span>Не работают</span>
-  </div>
-</section>
-
 {% if scooters %}
 
 <div class="scooter-rail">
-
   {% for scooter in scooters %}
 
   <article class="scooter-card">
@@ -139,7 +119,6 @@
   </article>
 
   {% endfor %}
-
 </div>
 
 {% else %}
@@ -153,5 +132,22 @@
 </div>
 
 {% endif %}
+
+<section class="summary">
+  <div>
+    <strong>{{ available }}</strong>
+    <span>Свободны</span>
+  </div>
+
+  <div>
+    <strong>{{ rented }}</strong>
+    <span>В аренде</span>
+  </div>
+
+  <div>
+    <strong>{{ broken }}</strong>
+    <span>Не работают</span>
+  </div>
+</section>
 
 {% endblock %}

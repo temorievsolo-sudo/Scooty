@@ -46,8 +46,36 @@
       "started_at": "11.12.2026 19:05",
       "ended_at": "11.12.2026 19:06",
       "status": "Завершена"
+    },
+    {
+      "id": 4,
+      "scooter_id": 4,
+      "started_at": "11.12.2026 19:21",
+      "ended_at": "11.12.2026 19:22",
+      "status": "Завершена"
+    },
+    {
+      "id": 5,
+      "scooter_id": 4,
+      "started_at": "11.12.2026 19:22",
+      "ended_at": "11.12.2026 19:24",
+      "status": "Завершена"
+    },
+    {
+      "id": 6,
+      "scooter_id": 6,
+      "started_at": "11.12.2026 19:24",
+      "ended_at": "11.12.2026 19:24",
+      "status": "Завершена"
+    },
+    {
+      "id": 7,
+      "scooter_id": 4,
+      "started_at": "11.12.2026 19:26",
+      "ended_at": "11.12.2026 19:26",
+      "status": "Завершена"
     }
   ],
   "next_scooter_id": 7,
-  "next_rental_id": 4
+  "next_rental_id": 8
 }
