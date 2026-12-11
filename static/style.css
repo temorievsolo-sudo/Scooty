@@ -18,9 +18,8 @@
 html,
 body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     margin: 0;
-    overflow: hidden;
 }
 
 body {
@@ -36,18 +35,18 @@ body {
     height: 100vh;
     height: 100dvh;
     margin: 0 auto;
-    background: var(--page);
     position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    background: var(--page);
 }
 
 main {
     width: 100%;
     min-height: 0;
     flex: 1;
-    padding: 27px 22px 100px;
+    padding: 22px 22px 90px;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior-y: contain;
@@ -64,12 +63,12 @@ main::-webkit-scrollbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 43px;
-    min-height: 45px;
+    min-height: 48px;
+    margin-bottom: 27px;
 }
 
 .overline {
-    margin: 0 0 7px;
+    margin: 0 0 6px;
     color: #a397a8;
     font-size: 9px;
     font-weight: 600;
@@ -86,7 +85,7 @@ h1 {
 
 h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     letter-spacing: -.3px;
 }
@@ -117,7 +116,7 @@ h2 {
     align-items: center;
     justify-content: space-between;
     min-height: 34px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .carousel-heading h2 span {
@@ -133,8 +132,8 @@ h2 {
 }
 
 .arrows button {
-    width: 33px;
-    height: 33px;
+    width: 32px;
+    height: 32px;
     border: 1px solid var(--line);
     border-radius: 50%;
     background: white;
@@ -151,7 +150,7 @@ h2 {
 
 .scooter-rail {
     display: flex;
-    gap: 22px;
+    gap: 18px;
     width: 100%;
     margin-right: -22px;
     padding-right: 22px;
@@ -176,7 +175,7 @@ h2 {
 }
 
 .card-top {
-    min-height: 45px;
+    min-height: 43px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -190,7 +189,7 @@ h2 {
 }
 
 .scooter-card h3 {
-    margin: 6px 0 0;
+    margin: 5px 0 0;
     font-size: 17px;
     font-weight: 600;
 }
@@ -220,9 +219,9 @@ h2 {
 
 .scooter-picture {
     width: calc(100% + 24px);
-    height: 320px;
-    min-height: 320px;
-    max-height: 320px;
+    height: clamp(190px, 30vh, 250px);
+    min-height: 190px;
+    max-height: 250px;
     margin: 0 -12px;
     display: flex;
     align-items: center;
@@ -239,7 +238,7 @@ h2 {
 }
 
 .notes {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     color: #817986;
     font-size: 11px;
     line-height: 1.5;
@@ -282,14 +281,14 @@ h2 {
 
 .main-button {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     display: block;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border: 0;
-    border-radius: 5px;
+    border-radius: 6px;
     background: #d9b5df;
     color: #38283d;
-    font: 600 12px Arial, sans-serif;
+    font: 600 13px Arial, sans-serif;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -316,8 +315,8 @@ h2 {
     justify-content: space-between;
     gap: 7px;
     min-height: 36px;
-    margin-top: 13px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 11px;
     border-top: 1px solid var(--line);
 }
 
@@ -386,7 +385,7 @@ h2 {
 /* Пустой список */
 
 .empty {
-    padding: 35px 10px;
+    padding: 30px 10px;
     margin-top: 12px;
     text-align: center;
     border-top: 1px solid var(--line);
@@ -416,22 +415,22 @@ h2 {
     left: 0;
     z-index: 8;
     width: 100%;
-    height: 70px;
+    min-height: 66px;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 0 18px env(safe-area-inset-bottom);
+    padding: 7px 18px env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
     background: #fff;
 }
 
 .navigation a {
     flex: 1;
-    height: 42px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 5px;
+    border-radius: 6px;
     color: #958a99;
     font-size: 12px;
     font-weight: 600;
@@ -447,7 +446,7 @@ h2 {
 
 .back {
     display: inline-block;
-    margin-bottom: 21px;
+    margin-bottom: 20px;
     color: #817986;
     font-size: 11px;
     font-weight: 600;
@@ -622,7 +621,59 @@ textarea {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Маленькие экраны */
+/* Адаптация для телефона */
+
+@media (max-width: 600px) {
+    body {
+        background: #fff;
+    }
+
+    .phone {
+        width: 100%;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+    }
+
+    main {
+        padding: calc(18px + env(safe-area-inset-top)) 20px 85px;
+    }
+
+    .page-title {
+        margin-bottom: 23px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .carousel-heading {
+        margin-bottom: 9px;
+    }
+
+    .arrows button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .scooter-picture {
+        height: clamp(175px, 27vh, 225px);
+        min-height: 175px;
+        max-height: 225px;
+    }
+
+    .summary {
+        margin-top: 20px;
+    }
+
+    .navigation {
+        min-height: calc(65px + env(safe-area-inset-bottom));
+        padding-bottom: calc(7px + env(safe-area-inset-bottom));
+    }
+}
+
+/* Очень маленькие экраны */
 
 @media (max-width: 360px) {
     main {
@@ -647,26 +698,9 @@ textarea {
     .summary span {
         font-size: 9px;
     }
-}
-body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
-.phone {
-    height: 95vh;
-    height: 95dvh;
-    max-height: 2070px;
-    min-height: 200px;
-    border-radius: 12px;
-}
-
-main {
-    min-height: 0;
-    overflow-y: auto;
-}
-
-.navigation {
-    bottom: 0;
+    .scooter-picture {
+        height: 180px;
+        min-height: 180px;
+    }
 }
