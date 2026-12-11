@@ -1,17 +1,18 @@
+
 {% extends "base.html" %}
 
-{% block title %}Scooty — Самокаты{% endblock %}
+{% block title %}Skooty — Парк{% endblock %}
 
 {% block content %}
 
 <section class="page-title">
   <div>
-    <p class="overline">ПАРК</p>
-    <h1>Самокаты</h1>
+    <p class="overline">ПАРК ЭЛЕКТРОСАМОКАТОВ</p>
+    <h1>Skooty</h1>
   </div>
 
   <a class="add-button" href="{{ url_for('scooter_new') }}">
-    ＋ Добавить
+    + Добавить
   </a>
 </section>
 
@@ -33,15 +34,12 @@
 </section>
 
 <div class="carousel-heading">
-  <h2>
-    Все самокаты
-    <span>{{ scooters|length }}</span>
-  </h2>
+  <h2>Самокаты <span>{{ scooters|length }}</span></h2>
 
   {% if scooters|length > 1 %}
   <div class="arrows">
-    <button type="button" data-previous aria-label="Предыдущий самокат">‹</button>
-    <button type="button" data-next aria-label="Следующий самокат">›</button>
+    <button type="button" data-previous aria-label="Предыдущий самокат">←</button>
+    <button type="button" data-next aria-label="Следующий самокат">→</button>
   </div>
   {% endif %}
 </div>
@@ -62,52 +60,18 @@
 
       {% if scooter.is_rented %}
         <span class="pill rented">В аренде</span>
-
       {% elif scooter.condition == "Исправен" %}
         <span class="pill available">Свободен</span>
-
       {% else %}
         <span class="pill broken">Не работает</span>
       {% endif %}
     </div>
 
-    <div class="scooter-picture" aria-hidden="true">
-      <svg viewBox="0 0 320 150" role="img">
-
-        <circle cx="76" cy="112" r="25"
-                fill="none" stroke="#202a30" stroke-width="9"/>
-
-        <circle cx="255" cy="112" r="25"
-                fill="none" stroke="#202a30" stroke-width="9"/>
-
-        <circle cx="76" cy="112" r="8" fill="#c6ced1"/>
-        <circle cx="255" cy="112" r="8" fill="#c6ced1"/>
-
-        <path d="M76 110 L111 111 L235 111 L255 111"
-              fill="none" stroke="#303b40"
-              stroke-width="11" stroke-linecap="round"/>
-
-        <path d="M113 105 L143 35 L153 35 L124 107"
-              fill="none" stroke="#303b40"
-              stroke-width="10" stroke-linecap="round"/>
-
-        <path d="M145 35 L177 35"
-              stroke="#303b40"
-              stroke-width="8" stroke-linecap="round"/>
-
-        <path d="M149 43 L159 103"
-              stroke="#b8e63e"
-              stroke-width="8" stroke-linecap="round"/>
-
-        <path d="M233 101 L242 91 L264 91"
-              stroke="#b8e63e"
-              stroke-width="5" stroke-linecap="round"/>
-
-        <path d="M111 111 L235 111"
-              stroke="#59666b"
-              stroke-width="3" stroke-linecap="round"/>
-
-      </svg>
+    <div class="scooter-picture">
+      <img
+        src="{{ url_for('static', filename='images/scooter1.jpg') }}"
+        alt="{{ scooter.model }}"
+      >
     </div>
 
     {% if scooter.notes %}
@@ -117,12 +81,8 @@
     {% if scooter.active_rental %}
       <div class="rental-info">
         <span>Аренда началась</span>
-
         <strong>{{ scooter.active_rental.started_at }}</strong>
-
-        <a href="{{ url_for('history') }}">
-          Открыть аренду →
-        </a>
+        <a href="{{ url_for('history') }}">Открыть аренду →</a>
       </div>
     {% endif %}
 
@@ -132,11 +92,9 @@
 
       <form method="post"
             action="{{ url_for('rental_start', scooter_id=scooter.id) }}">
-
         <button class="main-button" type="submit">
           Начать аренду
         </button>
-
       </form>
 
       {% elif scooter.is_rented %}
@@ -162,21 +120,17 @@
 
         <form method="post"
               action="{{ url_for('scooter_condition', scooter_id=scooter.id) }}">
-
           <button type="submit">
             {{ "Снять с работы" if scooter.condition == "Исправен" else "Вернуть в работу" }}
           </button>
-
         </form>
 
         <form method="post"
               action="{{ url_for('scooter_delete', scooter_id=scooter.id) }}"
               data-confirm="Точно удалить самокат?">
-
           <button class="delete-link" type="submit">
             Удалить
           </button>
-
         </form>
 
       </div>
@@ -188,24 +142,14 @@
 
 </div>
 
-<p class="swipe-hint">
-  Листай карточки влево и вправо
-</p>
-
 {% else %}
 
 <div class="empty">
-
-  <div class="empty-mark">＋</div>
-
   <h3>Самокатов пока нет</h3>
-
   <p>Добавь первый самокат в парк.</p>
-
   <a class="main-button" href="{{ url_for('scooter_new') }}">
     Добавить самокат
   </a>
-
 </div>
 
 {% endif %}
