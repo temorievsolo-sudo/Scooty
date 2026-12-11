@@ -11,10 +11,21 @@
     <h1>Skooty</h1>
   </div>
 
-  <a class="add-button" href="{{ url_for('scooter_new') }}">
-    + Добавить
+  <a class="add-button" href="{{ url_for('scooter_new') }}" aria-label="Добавить самокат">
+    +
   </a>
 </section>
+
+<div class="carousel-heading">
+  <h2>Самокаты <span>{{ scooters|length }}</span></h2>
+
+  {% if scooters|length > 1 %}
+  <div class="arrows">
+    <button type="button" data-previous aria-label="Предыдущий самокат">←</button>
+    <button type="button" data-next aria-label="Следующий самокат">→</button>
+  </div>
+  {% endif %}
+</div>
 
 <section class="summary">
   <div>
@@ -32,17 +43,6 @@
     <span>Не работают</span>
   </div>
 </section>
-
-<div class="carousel-heading">
-  <h2>Самокаты <span>{{ scooters|length }}</span></h2>
-
-  {% if scooters|length > 1 %}
-  <div class="arrows">
-    <button type="button" data-previous aria-label="Предыдущий самокат">←</button>
-    <button type="button" data-next aria-label="Следующий самокат">→</button>
-  </div>
-  {% endif %}
-</div>
 
 {% if scooters %}
 

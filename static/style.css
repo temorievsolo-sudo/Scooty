@@ -42,7 +42,7 @@ main {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 25px;
+    margin-bottom: 48px;
 }
 
 .overline {
@@ -69,14 +69,39 @@ h2 {
 }
 
 .add-button {
-    background: var(--lime);
-    color: #27301d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: var(--ink);
+    background: transparent;
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 12px 15px;
-    border-radius: 8px;
-    white-space: nowrap;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1;
+    border: 0;
+    padding: 0;
+    border-radius: 50%;
+    transition: background .2s;
+}
+
+.add-button:active {
+    background: #f0f2ed;
+}
+
+.carousel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.carousel-heading h2 span {
+    font-size: 11px;
+    color: #929a91;
+    margin-left: 5px;
+    font-weight: 400;
 }
 
 .summary {
@@ -84,8 +109,8 @@ h2 {
     grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    margin-bottom: 30px;
-    padding: 15px 0;
+    margin-bottom: 22px;
+    padding: 14px 0;
 }
 
 .summary div {
@@ -114,20 +139,6 @@ h2 {
     color: var(--muted);
     font-size: 10px;
     margin-top: 5px;
-}
-
-.carousel-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.carousel-heading h2 span {
-    font-size: 11px;
-    color: #929a91;
-    margin-left: 5px;
-    font-weight: 400;
 }
 
 .arrows {

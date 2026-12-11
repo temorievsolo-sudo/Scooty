@@ -7,6 +7,22 @@
       "condition": "Исправен",
       "notes": "",
       "created_at": "11.12.2026 19:09"
+    },
+    {
+      "id": 5,
+      "code": "sc2",
+      "model": "Xiaomi",
+      "condition": "Неисправен",
+      "notes": "Двигатель не исправен",
+      "created_at": "11.12.2026 19:15"
+    },
+    {
+      "id": 6,
+      "code": "sc3",
+      "model": "Xiaomi",
+      "condition": "Исправен",
+      "notes": "",
+      "created_at": "11.12.2026 19:15"
     }
   ],
   "rentals": [
@@ -32,6 +48,6 @@
       "status": "Завершена"
     }
   ],
-  "next_scooter_id": 5,
+  "next_scooter_id": 7,
   "next_rental_id": 4
 }
